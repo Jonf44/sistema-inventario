@@ -10,7 +10,7 @@ class Producto:
         self.categoria = categoria
 
     def mostrar_informacion(self) -> None:
-        print("Producto disponible")
+        print(f"Codigo: {self.codigo}")
         print(f"Nombre: {self.nombre}")
         print(f"Precio: ${self.precio:.2f}")
         print(f"Existencia: {self.existencia}")
@@ -32,5 +32,6 @@ def buscar_productos(productos: list[Producto], consulta: str) -> list[Producto]
 
 if __name__ == "__main__":
     producto = Producto("P001", "Teclado", 349.90, 12, "Perifericos")
+    print(f"Producto disponible. Producto registrado: {producto.codigo}")
     producto.mostrar_informacion()
     print("Busqueda por categoria:", [p.nombre for p in buscar_productos([producto], "perifericos")])
